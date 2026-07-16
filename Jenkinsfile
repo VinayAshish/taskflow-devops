@@ -13,7 +13,7 @@ pipeline {
         DOCKERHUB_CREDENTIALS = credentials('dockerhub-creds') // Jenkins credential ID
         DOCKERHUB_USERNAME    = "${DOCKERHUB_CREDENTIALS_USR}"
         IMAGE_TAG             = "${BUILD_NUMBER}"
-        PROJECT_DIR           = "/home/ubuntu/taskflow-devops" // deployment copy on the EC2 host
+        PROJECT_DIR           = "/home/jenkins-deploy/taskflow-devops" // deployment copy on the EC2 host
     }
 
     options {
