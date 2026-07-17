@@ -1,11 +1,8 @@
-# ---- TaskFlow Frontend ----
 FROM nginx:1.27-alpine
 
-# Remove default nginx welcome page config and replace with ours
 RUN rm -f /etc/nginx/conf.d/default.conf
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
-# Copy static site files
 COPY index.html style.css app.js /usr/share/nginx/html/
 
 EXPOSE 80

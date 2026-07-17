@@ -31,7 +31,6 @@ body{
 
 .app{ max-width:1180px; margin:0 auto; padding:28px 24px 60px; }
 
-/* ===== Topbar ===== */
 .topbar{
   display:flex; align-items:center; justify-content:space-between;
   margin-bottom:28px;
@@ -63,7 +62,6 @@ body{
 .dot.ok{ background:var(--teal); box-shadow:0 0 8px var(--teal); }
 .dot.bad{ background:var(--coral); box-shadow:0 0 8px var(--coral); }
 
-/* ===== Pipeline stage strip — signature element ===== */
 .stage-strip{
   display:flex; align-items:stretch; gap:0;
   background:var(--surface);
@@ -91,7 +89,6 @@ body{
   align-self:center; color:var(--border); font-size:22px; font-family:var(--font-display);
 }
 
-/* ===== Layout ===== */
 .layout{
   display:grid;
   grid-template-columns: 340px 1fr;
@@ -113,7 +110,6 @@ body{
   margin:0 0 16px;
 }
 
-/* ===== Form ===== */
 .field{ display:flex; flex-direction:column; gap:6px; margin-bottom:14px; font-size:13px; color:var(--text-muted); }
 .field-row{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
 input, textarea, select{
@@ -209,14 +205,12 @@ textarea{ resize:vertical; font-family:var(--font-body); }
 .empty-state p{ margin:0 0 4px; font-family:var(--font-display); font-weight:600; color:var(--text); }
 .empty-state span{ font-size:13px; }
 
-/* ===== Footer ===== */
 .footer{
   margin-top:34px; text-align:center;
   font-family:var(--font-mono); font-size:11.5px; color:var(--text-muted);
 }
 .footer code{ color:var(--teal); }
 
-/* ===== Modal ===== */
 .modal{
   position:fixed; inset:0; background:rgba(10,12,15,0.72);
   display:flex; align-items:center; justify-content:center; padding:20px; z-index:50;

@@ -13,120 +13,112 @@
 
 <div class="app">
 
-  <!-- ===== Header ===== -->
-  <header class="topbar">
-    <div class="brand">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <div class="brand-text">
-        <span class="brand-name">TaskFlow</span>
-        <span class="brand-sub">deployed via Jenkins → Docker → EC2</span>
-      </div>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <div class="brand-text">
+      <span class="brand-name">TaskFlow</span>
+      <span class="brand-sub">deployed via Jenkins → Docker → EC2</span>
     </div>
-    <div class="topbar-status">
-      <span class="dot" id="apiDot"></span>
-      <span id="apiStatusText">checking API…</span>
-    </div>
-  </header>
+  </div>
+  <div class="topbar-status">
+    <span class="dot" id="apiDot"></span>
+    <span id="apiStatusText">checking API…</span>
+  </div>
+</header>
 
-  <!-- ===== Pipeline stage strip (signature element) ===== -->
-  <section class="stage-strip" aria-label="Task pipeline overview">
-    <div class="stage" data-stage="total">
-      <span class="stage-count" id="statTotal">0</span>
-      <span class="stage-label">Total tasks</span>
-    </div>
-    <div class="stage-arrow" aria-hidden="true">›</div>
-    <div class="stage" data-stage="pending">
-      <span class="stage-count" id="statPending">0</span>
-      <span class="stage-label">Pending</span>
-    </div>
-    <div class="stage-arrow" aria-hidden="true">›</div>
-    <div class="stage" data-stage="progress">
-      <span class="stage-count" id="statProgress">0</span>
-      <span class="stage-label">In progress</span>
-    </div>
-    <div class="stage-arrow" aria-hidden="true">›</div>
-    <div class="stage" data-stage="done">
-      <span class="stage-count" id="statDone">0</span>
-      <span class="stage-label">Completed</span>
-    </div>
-  </section>
+<section class="stage-strip" aria-label="Task pipeline overview">
+  <div class="stage" data-stage="total">
+    <span class="stage-count" id="statTotal">0</span>
+    <span class="stage-label">Total tasks</span>
+  </div>
+  <div class="stage-arrow" aria-hidden="true">›</div>
+  <div class="stage" data-stage="pending">
+    <span class="stage-count" id="statPending">0</span>
+    <span class="stage-label">Pending</span>
+  </div>
+  <div class="stage-arrow" aria-hidden="true">›</div>
+  <div class="stage" data-stage="progress">
+    <span class="stage-count" id="statProgress">0</span>
+    <span class="stage-label">In progress</span>
+  </div>
+  <div class="stage-arrow" aria-hidden="true">›</div>
+  <div class="stage" data-stage="done">
+    <span class="stage-count" id="statDone">0</span>
+    <span class="stage-label">Completed</span>
+  </div>
+ </section>
 
-  <main class="layout">
+ <main class="layout">
 
-    <!-- ===== New task form ===== -->
-    <section class="panel form-panel" aria-label="Create a new task">
-      <h2 class="panel-title">New task</h2>
-      <form id="taskForm">
+ <section class="panel form-panel" aria-label="Create a new task">
+    <h2 class="panel-title">New task</h2>
+    <form id="taskForm">
+      <label class="field">
+      <span>Title</span>
+       <input type="text" id="fTitle" placeholder="e.g. Configure security group rules" required maxlength="255">
+      </label>
+      <label class="field">
+        <span>Description</span>
+        <textarea id="fDescription" rows="3" placeholder="Optional details…"></textarea>
+      </label>
+      <div class="field-row">
         <label class="field">
-          <span>Title</span>
-          <input type="text" id="fTitle" placeholder="e.g. Configure security group rules" required maxlength="255">
-        </label>
-        <label class="field">
-          <span>Description</span>
-          <textarea id="fDescription" rows="3" placeholder="Optional details…"></textarea>
-        </label>
-        <div class="field-row">
-          <label class="field">
-            <span>Category</span>
+          <span>Category</span>
             <input type="text" id="fCategory" placeholder="DevOps" value="DevOps">
-          </label>
-          <label class="field">
-            <span>Priority</span>
+        </label>
+        <label class="field">
+          <span>Priority</span>
             <select id="fPriority">
-              <option>Low</option>
-              <option selected>Medium</option>
-              <option>High</option>
+            <option>Low</option>
+            <option selected>Medium</option>
+            <option>High</option>
             </select>
-          </label>
-        </div>
-        <div class="field-row">
-          <label class="field">
-            <span>Status</span>
-            <select id="fStatus">
-              <option selected>Pending</option>
-              <option>In Progress</option>
-              <option>Completed</option>
-            </select>
-          </label>
-          <label class="field">
-            <span>Due date</span>
-            <input type="date" id="fDueDate">
-          </label>
-        </div>
-        <button type="submit" class="btn-primary">Add task</button>
-      </form>
-    </section>
-
-    <!-- ===== Task list ===== -->
-    <section class="panel list-panel" aria-label="Task list">
-      <div class="list-header">
-        <h2 class="panel-title">Tasks</h2>
-        <div class="filters" id="filters">
-          <button class="filter-btn active" data-filter="All">All</button>
-          <button class="filter-btn" data-filter="Pending">Pending</button>
-          <button class="filter-btn" data-filter="In Progress">In progress</button>
-          <button class="filter-btn" data-filter="Completed">Completed</button>
-        </div>
+        </label>
       </div>
-
-      <div id="taskList" class="task-list">
-        <!-- populated by app.js -->
+      <div class="field-row">
+        <label class="field">
+          <span>Status</span>
+          <select id="fStatus">
+          <option selected>Pending</option>
+          <option>In Progress</option>
+          <option>Completed</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Due date</span>
+          <input type="date" id="fDueDate">
+        </label>
       </div>
+      <button type="submit" class="btn-primary">Add task</button>
+    </form>
+</section>
 
-      <div id="emptyState" class="empty-state" hidden>
-        <p>No tasks here yet.</p>
-        <span>Add one on the left to start the pipeline.</span>
+<section class="panel list-panel" aria-label="Task list">
+  <div class="list-header">
+    <h2 class="panel-title">Tasks</h2>
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-filter="All">All</button>
+        <button class="filter-btn" data-filter="Pending">Pending</button>
+        <button class="filter-btn" data-filter="In Progress">In progress</button>
+        <button class="filter-btn" data-filter="Completed">Completed</button>
       </div>
-    </section>
+  </div>
 
-  </main>
+  <div id="taskList" class="task-list">
+  </div>
+    <div id="emptyState" class="empty-state" hidden>
+      <p>No tasks here yet.</p>
+      <span>Add one on the left to start the pipeline.</span>
+  </div>
+</section>
 
+</main>
   <footer class="footer">
     <span>Frontend (Nginx) → <code>/api/*</code> → Backend (Node/Express) → MySQL</span>
   </footer>
 </div>
 
-<!-- Edit modal -->
 <div class="modal" id="editModal" hidden>
   <div class="modal-card">
     <h2 class="panel-title">Edit task</h2>

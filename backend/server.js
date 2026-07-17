@@ -9,7 +9,6 @@ const PORT = process.env.PORT || 5000;
 app.use(cors());
 app.use(express.json());
 
-// ---------- Health check (used by Docker healthcheck & load balancers) ----------
 app.get('/api/health', async (req, res) => {
   try {
     await pool.query('SELECT 1');
@@ -19,7 +18,6 @@ app.get('/api/health', async (req, res) => {
   }
 });
 
-// ---------- Stats (for dashboard cards) ----------
 app.get('/api/stats', async (req, res) => {
   try {
     const [rows] = await pool.query(`
@@ -36,7 +34,6 @@ app.get('/api/stats', async (req, res) => {
   }
 });
 
-// ---------- Get all tasks ----------
 app.get('/api/tasks', async (req, res) => {
   try {
     const [rows] = await pool.query('SELECT * FROM tasks ORDER BY created_at DESC');
@@ -46,7 +43,6 @@ app.get('/api/tasks', async (req, res) => {
   }
 });
 
-// ---------- Create task ----------
 app.post('/api/tasks', async (req, res) => {
   try {
     const { title, description, category, priority, status, due_date } = req.body;
@@ -65,7 +61,6 @@ app.post('/api/tasks', async (req, res) => {
   }
 });
 
-// ---------- Update task ----------
 app.put('/api/tasks/:id', async (req, res) => {
   try {
     const { title, description, category, priority, status, due_date } = req.body;
@@ -83,7 +78,6 @@ app.put('/api/tasks/:id', async (req, res) => {
   }
 });
 
-// ---------- Delete task ----------
 app.delete('/api/tasks/:id', async (req, res) => {
   try {
     const { id } = req.params;
@@ -95,7 +89,6 @@ app.delete('/api/tasks/:id', async (req, res) => {
   }
 });
 
-// ---------- Start server after DB is reachable ----------
 waitForDb()
   .then(() => {
     app.listen(PORT, () => console.log(`🚀 TaskFlow backend running on port ${PORT}`));

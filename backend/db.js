@@ -11,9 +11,7 @@ const pool = mysql.createPool({
   queueLimit: 0
 });
 
-// MySQL container can take a few seconds to be ready even after Docker
-// reports it "healthy" for the very first boot. This retries the first
-// connection instead of crashing the backend container immediately.
+
 async function waitForDb(retries = 15, delayMs = 3000) {
   for (let i = 1; i <= retries; i++) {
     try {

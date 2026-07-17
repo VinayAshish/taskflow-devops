@@ -111,10 +111,8 @@ taskflow-devops/
 
 1. AWS Console → **EC2** → **Launch instance**.
 2. Name: `taskflow-server`.
-3. AMI: **Ubuntu Server 22.04 LTS**.
-4. Instance type: **t2.medium** or larger (t2.micro is too small to run
-   Jenkins + Docker + MySQL comfortably — t2.micro will work but may be slow;
-   use t2.medium if it's within free-tier/budget, otherwise t2.small minimum).
+3. AMI: **Ubuntu Server 24.04 LTS**.
+4. Instance type: **t3.micro** or larger
 5. Key pair: **Create new key pair** → name it `taskflow-key` → RSA →
    `.pem` format → **download it** (you cannot re-download later).
 6. Network settings → **Edit** → Security group → add these **inbound rules**:
@@ -138,6 +136,8 @@ icacls taskflow-key.pem /grant:r "$($env:USERNAME):(R)"
 ssh -i taskflow-key.pem ubuntu@<EC2_PUBLIC_IP>
 ```
 Type `yes` when asked about the host fingerprint.
+
+/// CLAUDE USED GIT BASH AS ADMINISTRATOR 
 
 ## 9. Install Docker, Docker Compose, and Jenkins on EC2
 

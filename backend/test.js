@@ -1,8 +1,3 @@
-// Minimal smoke test — checks that server.js and db.js at least parse and
-// export what's expected. This is intentionally simple: it lets the Jenkins
-// "Run Tests" stage be real (it fails the build if the code is broken)
-// without requiring a full test framework for a first DevOps project.
-
 const path = require('path');
 
 function check(condition, message) {

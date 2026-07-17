@@ -1,6 +1,4 @@
-// All requests go to /api/* — Nginx (see nginx.conf) reverse-proxies this
-// to the backend container. This means the frontend never needs to know
-// the backend's IP/port, and there are no CORS issues in production.
+
 const API = '/api';
 
 let allTasks = [];
@@ -8,7 +6,7 @@ let currentFilter = 'All';
 
 const el = (id) => document.getElementById(id);
 
-// ---------- API status check ----------
+// API 
 async function checkHealth() {
   const dot = el('apiDot');
   const text = el('apiStatusText');
@@ -23,7 +21,7 @@ async function checkHealth() {
   }
 }
 
-// ---------- Load tasks + stats ----------
+// tasks 
 async function loadTasks() {
   try {
     const res = await fetch(`${API}/tasks`);
@@ -115,7 +113,7 @@ function escapeHtml(str) {
   return d.innerHTML;
 }
 
-// ---------- Create ----------
+// Creating events
 el('taskForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const body = {
@@ -145,7 +143,7 @@ el('taskForm').addEventListener('submit', async (e) => {
   }
 });
 
-// ---------- Update ----------
+// Updates
 async function updateTask(id, body) {
   try {
     const res = await fetch(`${API}/tasks/${id}`, {
@@ -160,7 +158,7 @@ async function updateTask(id, body) {
   }
 }
 
-// ---------- Delete ----------
+// Termination tasks
 async function deleteTask(id) {
   if (!confirm('Delete this task?')) return;
   try {
@@ -172,7 +170,7 @@ async function deleteTask(id) {
   }
 }
 
-// ---------- Edit modal ----------
+// Edit tasks
 function openEditModal(task) {
   el('eId').value = task.id;
   el('eTitle').value = task.title;
@@ -200,7 +198,7 @@ el('editForm').addEventListener('submit', async (e) => {
   el('editModal').hidden = true;
 });
 
-// ---------- Filters ----------
+// Filter
 document.querySelectorAll('.filter-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
@@ -210,7 +208,6 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
   });
 });
 
-// ---------- Init ----------
 checkHealth();
 loadTasks();
 setInterval(checkHealth, 15000);

@@ -1,16 +1,12 @@
-# ---- TaskFlow Backend ----
 FROM node:18-alpine
 
 WORKDIR /app
 
-# Install dependencies first (better Docker layer caching)
 COPY package*.json ./
 RUN npm install --omit=dev
 
-# Copy application code
 COPY . .
 
-# Run as a non-root user for security
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup
 USER appuser
 
