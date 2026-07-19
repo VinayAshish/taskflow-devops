@@ -39,8 +39,6 @@ services:
         condition: service_healthy
     networks:
       - taskflow-net
-    # Backend is only reachable from the frontend (via Nginx proxy) and
-    # from the Docker network — not published directly to the internet.
     expose:
       - "5000"
 

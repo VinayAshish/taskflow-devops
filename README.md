@@ -7,7 +7,8 @@ push to GitHub.
 
 ## 1. Architecture
 
-```
+```Architecture
+flowchart LR
 Developer ── git push ──▶ GitHub Repo
                               │
                               ▼
@@ -20,11 +21,11 @@ Developer ── git push ──▶ GitHub Repo
                               │
                               ▼
                     EC2 Instance (Docker Engine)
-   ┌─────────────────────────────────────────────┐
-   │  frontend (Nginx :80)  ──▶ /api/* ──▶ backend (Node :5000) ──▶ mysql (:3306) │
-   │                                                    │            │
-   │                                          mysql_data Docker volume            │
-   └─────────────────────────────────────────────┘
+   ┌─────────────────────────────────────────────────────────────────────────────────┐
+   │  frontend (Nginx :80)  ──▶ /api/* ──▶ backend (Node :5000) ──▶ mysql (:3306)  │
+   │                                                    │            │               │
+   │                                             mysql_data Docker volume            │
+   └─────────────────────────────────────────────────────────────────────────────────┘
                               │
                               ▼
                     User's browser via EC2 Public/Elastic IP
@@ -116,11 +117,11 @@ taskflow-devops/
 5. Key pair: **Create new key pair** → name it `taskflow-key` → RSA →
    `.pem` format → **download it** (you cannot re-download later).
 6. Network settings → **Edit** → Security group → add these **inbound rules**:
-   | Type       | Port | Source              |
-   |------------|------|----------------------|
+   | Type       | Port | Source                     |
+   |------------|------|----------------------------|
    | SSH        | 22   | My IP (safer) or 0.0.0.0/0 |
-   | HTTP       | 80   | 0.0.0.0/0            |
-   | Custom TCP | 8080 | 0.0.0.0/0 (Jenkins)  |
+   | HTTP       | 80   | 0.0.0.0/0                  |
+   | Custom TCP | 8080 | 0.0.0.0/0 (Jenkins)        |
 7. Storage: 20 GB (default 8 GB is tight for Docker images).
 8. **Launch instance**.
 9. (Recommended) Allocate an **Elastic IP** (EC2 → Elastic IPs → Allocate)
@@ -295,7 +296,6 @@ Docker volume).
 ## 19. Common issues & fixes
 
 | Problem | Fix |
-|---|---|
 | `docker: permission denied` | You weren't re-logged-in after `usermod -aG docker`. Log out/in or reboot. |
 | Jenkins build can't run `docker` | `sudo usermod -aG docker jenkins` then `sudo systemctl restart jenkins`. |
 | Backend keeps restarting | Check `docker compose logs backend` — usually a wrong `.env` DB password, or MySQL not healthy yet (the app retries automatically for ~45s). |

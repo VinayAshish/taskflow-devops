@@ -1,18 +1,32 @@
 # Multi Container App Deployment on AWS EC2 using Docker & Jenkins
 
-# TASK FLOW
-TaskFlow is a web-based task manager where users can create, view, update, and delete tasks. The frontend gives users a friendly experience, the backend handles the application logic and API actions, and the database stores the real task information. What makes this project valuable is not only the app itself, but also the way it is deployed and managed in a production-like environment.
+## Task Flow
 
-This project is much more than a simple task manager. It is a practical DevOps journey that shows how a normal web application can be built, containerized, tested, deployed, and monitored in a real cloud setup. The main goal was to connect development and operations in one smooth flow so that every code change can move from the local machine to a live environment with automation and reliability.
+A simple task management dashboard for the users to create, view, update, and delete tasks through a browser interface. 
+The frontend handles user interaction, the backend processes API requests, and the database stores task data persistently.
+
+TaskFlow is a web-based task manager built as a multi-container application. It demonstrates modern DevOps practices by combining:
+
+- a frontend served by Nginx
+- a backend API powered by Node.js and Express
+- a MySQL database
+- Jenkins-based CI/CD automation
+- deployment to an AWS EC2 instance
+
+The goal is to show how code changes can flow from GitHub to a live server with full automation, container management, and cloud monitoring.
 
 
+## How the Whole Project Works
 
-# How the Whole Project Works
+1. A developer writes or updates code locally.
+2. Changes are pushed to the GitHub repository.
+3. Jenkins detects the push and starts the pipeline.
+4. Jenkins installs dependencies, runs tests, builds Docker images, and pushes them to Docker Hub.
+5. The latest images are deployed to the AWS EC2 instance.
+6. The EC2 instance runs the frontend, backend, and database containers together.
+7. End users interact with the application through the browser.
 
-The project starts with a developer writing or updating the code. Once the changes are pushed to GitHub, Jenkins picks them up and triggers the automation pipeline. The pipeline installs the required dependencies, runs tests, builds Docker images, uploads them to Docker Hub, and deploys the app on an AWS EC2 instance. After that, users can access the application through the browser and interact with it live.
-
-# Architecture Diagram
-
+## Architecture Diagram
 ```mermaid
 flowchart TD
     Dev[Developer] -->|Code Push| GitHub[GitHub Repository]
@@ -23,10 +37,10 @@ flowchart TD
     Stage3 -->|Push images| DockerHub[Docker Hub]
     Stage3 -->|Deploy to EC2| EC2[AWS EC2 Instance]
 
-    subgraph EC2-Deployment [EC2 Deployment]
+    subgraph EC2Deployment[EC2 Deployment]
         EC2 --> FE["Frontend Container (Nginx)"]
         EC2 --> BE["Backend Container (Node.js/Express)"]
-        EC2 --> DB[("MySQL Container")]
+        EC2 --> DB["MySQL Container"]
     end
 
     User[End User] -->|Browser Request| FE
@@ -36,54 +50,63 @@ flowchart TD
     SNS --> Admin[Ops Team]
 ```
 
-# Project Breakdown
+## Project Breakdown
 
-## Frontend
-Tech Stack : HTML, CSS, JS, through Nginx.
-Its a simple task flow management dashboard, which collect user actions and send requests to the backend.
+### Frontend
 
-## Backend
-The backend is built using Node.js and Express. It exposes API endpoints for checking the health of the application, fetching tasks, creating new tasks, updating existing ones, and deleting tasks. This layer acts as the bridge between the user interface and the database.
+The frontend is served by Nginx and delivers the TaskFlow user interface. It collects user actions and forwards them to the backend API.
 
-## Database
-MySQL is used to store all task information. It keeps the data organized and persistent so that tasks remain available even after restarts or container updates. The database is kept inside the internal Docker network to improve security and reliability.
+### Backend
 
-## Containerization
-Docker is used to package the application into separate services. The frontend, backend, and database each run in their own container, and Docker Compose is used to manage them together. This makes the system easier to deploy, scale, and maintain.
+The backend is built with Node.js and Express. It provides API endpoints to:
 
-## CI/CD Pipeline
-Jenkins acts as the automation engine for the project. It monitors the GitHub repository, runs build and test steps, creates container images, pushes them to Docker Hub, and deploys the latest version to AWS EC2. This reduces manual effort and makes deployments more consistent.
+- fetch tasks
+- create new tasks
+- update existing tasks
+- delete tasks
+- report service health
 
-# Step-by-Step Project Process
+### Database
 
-1. The project begins with the idea of creating a useful task management application.
-2. The frontend and backend are developed as separate layers for better structure and maintainability.
-3. The backend is connected to MySQL so task data can be stored and retrieved properly.
-4. Docker is introduced to package each service and make the environment portable.
-5. Docker Compose is used to run the full stack together on one machine or server.
-6. Jenkins is connected to GitHub so every new change can trigger the deployment pipeline.
-7. The application is deployed on AWS EC2 to make it available over the internet.
-8. AWS budgets and SNS notifications are added to strengthen monitoring, cost awareness, and operational visibility.
+MySQL stores all task data. The database is managed as a separate container and keeps data persistent between container restarts.
 
-# Jenkins Pipeline Flow
+### Containerization
 
-The pipeline is the main automation path of this project. It follows a clear sequence from source code to live deployment.
+Docker packages the frontend, backend, and database into separate containers. Docker Compose manages the multi-container stack, ensuring all services start together and can communicate over an internal network.
 
-1. Checkout the latest code from GitHub
-2. Install backend dependencies
-3. Run the automated test stage
-4. Build Docker images for both frontend and backend
-5. Push the images to Docker Hub
-6. Deploy the latest containers on the EC2 instance
+### CI/CD Pipeline
 
-This pipeline ensures that the application can be delivered in a faster, repeatable, and more professional way.
+Jenkins automates the deployment pipeline. It monitors GitHub, runs tests, builds Docker images, pushes them to Docker Hub, and deploys the latest containers to AWS EC2.
 
-# AWS and Monitoring Setup
+## Jenkins Pipeline Flow
 
-The application is hosted on an AWS EC2 instance, which provides the server space needed to run the project live. AWS budgets were created to keep track of cloud spending and avoid unexpected cost increases. SNS was also implemented to provide update notifications related to the EC2 instance so that important events can be monitored more effectively.
+1. Checkout the latest code from GitHub.
+2. Install backend dependencies.
+3. Run automated tests.
+4. Build Docker images for frontend and backend.
+5. Push images to Docker Hub.
+6. Deploy the latest containers on the EC2 instance.
 
-This makes the project feel closer to a real production environment, where technical delivery and cloud operations go hand in hand.
+This pipeline makes deployments repeatable, consistent, and faster.
 
-# Deployment Link
+## Recent Deployment Status
 
-//DEPLOY LINK
+The live EC2 deployment was inspected from the server using `docker compose`.
+
+```bash
+ubuntu@ip-172-31-35-8:~$ docker ps
+docker compose -f /home/jenkins-deploy/taskflow-devops/docker-compose.yml ps
+CONTAINER ID   IMAGE                             COMMAND                  CREATED              STATUS                          PORTS                                 NAMES
+ba22f16ad8df   vinayashish/taskflow-frontend:5   "/docker-entrypoint.…"   About a minute ago   Up About a minute (unhealthy)   0.0.0.0:80->80/tcp, [::]:80->80/tcp   taskflow-frontend
+ba182999cbc2   vinayashish/taskflow-backend:5    "docker-entrypoint.s…"   About a minute ago   Up About a minute (healthy)     5000/tcp                              taskflow-backend
+708da3d9f730   mysql:8.0                         "docker-entrypoint.s…"   2 days ago           Up About an hour (healthy)      3306/tcp, 33060/tcp                   taskflow-mysql
+
+NAME                IMAGE                             COMMAND                  SERVICE    CREATED              STATUS                          PORTS
+taskflow-backend    vinayashish/taskflow-backend:5    "docker-entrypoint.s…"   backend    About a minute ago   Up About a minute (healthy)     5000/tcp
+taskflow-frontend   vinayashish/taskflow-frontend:5   "/docker-entrypoint.…"   frontend   About a minute ago   Up About a minute (unhealthy)   0.0.0.0:80->80/tcp, [::]:80->80/tcp
+taskflow-mysql      mysql:8.0                         "docker-entrypoint.s…"   mysql      2 days ago           Up About an hour (healthy)      3306/tcp, 33060/tcp
+```
+
+## AWS and Monitoring Setup
+
+The application is hosted on an AWS EC2 instance to provide an internet-facing deployment target. AWS budgets and SNS alerts help with cloud cost control and operational visibility.
