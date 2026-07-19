@@ -1,9 +1,11 @@
 # Multi Container App Deployment on AWS EC2 using Docker & Jenkins
 
+# TASK FLOW
+TaskFlow is a web-based task manager where users can create, view, update, and delete tasks. The frontend gives users a friendly experience, the backend handles the application logic and API actions, and the database stores the real task information. What makes this project valuable is not only the app itself, but also the way it is deployed and managed in a production-like environment.
+
 This project is much more than a simple task manager. It is a practical DevOps journey that shows how a normal web application can be built, containerized, tested, deployed, and monitored in a real cloud setup. The main goal was to connect development and operations in one smooth flow so that every code change can move from the local machine to a live environment with automation and reliability.
 
-# |-- TASK FLOW --|
-TaskFlow is a web-based task manager where users can create, view, update, and delete tasks. The frontend gives users a friendly experience, the backend handles the application logic and API actions, and the database stores the real task information. What makes this project valuable is not only the app itself, but also the way it is deployed and managed in a production-like environment.
+
 
 # How the Whole Project Works
 
@@ -25,6 +27,31 @@ flowchart LR
     SNS --> Team[Team / Admin]
     EC2 --> Budget[AWS Budget Alert]
     Budget --> Team
+```
+
+# Detailed Workflow Diagram
+
+```mermaid
+flowchart TD
+    Dev[Developer] -->|Code Push| GitHub[GitHub Repository]
+    GitHub -->|Webhook triggers| Jenkins[Jenkins Pipeline]
+    Jenkins -->|Checkout code| Stage1[Checkout + Install Dependencies]
+    Stage1 -->|Run tests| Stage2[Test Stage]
+    Stage2 -->|Build Docker images| Stage3[Build Images]
+    Stage3 -->|Push images| DockerHub[Docker Hub]
+    Stage3 -->|Deploy to EC2| EC2[AWS EC2 Instance]
+
+    subgraph EC2-Deployment [EC2 Deployment]
+        EC2 --> FE[Frontend Container (Nginx)]
+        EC2 --> BE[Backend Container (Node.js/Express)]
+        EC2 --> DB[(MySQL Container)]
+    end
+
+    User[End User] -->|Browser Request| FE
+    FE -->|API Request| BE
+    BE -->|Database Query| DB
+    EC2 -->|Monitoring Alerts| SNS[AWS SNS]
+    SNS --> Admin[Ops Team]
 ```
 
 # Project Breakdown
