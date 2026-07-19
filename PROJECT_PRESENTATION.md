@@ -1,4 +1,4 @@
-# |---| Multi Container Application Deployment on AWS EC2 using Docker & Jenkins |---|
+# Multi Container App Deployment on AWS EC2 using Docker & Jenkins
 
 This project is much more than a simple task manager. It is a practical DevOps journey that shows how a normal web application can be built, containerized, tested, deployed, and monitored in a real cloud setup. The main goal was to connect development and operations in one smooth flow so that every code change can move from the local machine to a live environment with automation and reliability.
 
@@ -30,10 +30,11 @@ flowchart LR
 # Project Breakdown
 
 ## Frontend
-The frontend is the visible part of the application. It is built with HTML, CSS, and JavaScript and is served through Nginx. Its responsibility is to display the task board, collect user actions, and send requests to the backend.
+Tech Stack : HTML, CSS, JS, through Nginx.
+Its a simple task flow management dashboard, which collect user actions and send requests to the backend.
 
 ## Backend
-The backend is built with Node.js and Express. It exposes API endpoints for checking the health of the application, fetching tasks, creating new tasks, updating existing ones, and deleting tasks. This layer acts as the bridge between the user interface and the database.
+The backend is built using Node.js and Express. It exposes API endpoints for checking the health of the application, fetching tasks, creating new tasks, updating existing ones, and deleting tasks. This layer acts as the bridge between the user interface and the database.
 
 ## Database
 MySQL is used to store all task information. It keeps the data organized and persistent so that tasks remain available even after restarts or container updates. The database is kept inside the internal Docker network to improve security and reliability.
