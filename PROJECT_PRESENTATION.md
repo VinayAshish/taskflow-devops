@@ -42,9 +42,9 @@ flowchart TD
     Stage3 -->|Deploy to EC2| EC2[AWS EC2 Instance]
 
     subgraph EC2-Deployment [EC2 Deployment]
-        EC2 --> FE[Frontend Container (Nginx)]
-        EC2 --> BE[Backend Container (Node.js/Express)]
-        EC2 --> DB[(MySQL Container)]
+        EC2 --> FE["Frontend Container (Nginx)"]
+        EC2 --> BE["Backend Container (Node.js/Express)"]
+        EC2 --> DB[("MySQL Container")]
     end
 
     User[End User] -->|Browser Request| FE
