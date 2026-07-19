@@ -14,24 +14,6 @@ The project starts with a developer writing or updating the code. Once the chang
 # Architecture Diagram
 
 ```mermaid
-flowchart LR
-    User[User] --> Frontend[Frontend - Nginx]
-    Frontend --> Backend[Backend - Node.js / Express]
-    Backend --> DB[(MySQL Database)]
-    Dev[Developer] --> GitHub[GitHub Repository]
-    GitHub --> Jenkins[Jenkins Pipeline]
-    Jenkins --> DockerHub[Docker Hub]
-    Jenkins --> EC2[AWS EC2 Instance]
-    EC2 --> Frontend
-    EC2 --> SNS[SNS Notifications]
-    SNS --> Team[Team / Admin]
-    EC2 --> Budget[AWS Budget Alert]
-    Budget --> Team
-```
-
-# Detailed Workflow Diagram
-
-```mermaid
 flowchart TD
     Dev[Developer] -->|Code Push| GitHub[GitHub Repository]
     GitHub -->|Webhook triggers| Jenkins[Jenkins Pipeline]
@@ -101,10 +83,6 @@ This pipeline ensures that the application can be delivered in a faster, repeata
 The application is hosted on an AWS EC2 instance, which provides the server space needed to run the project live. AWS budgets were created to keep track of cloud spending and avoid unexpected cost increases. SNS was also implemented to provide update notifications related to the EC2 instance so that important events can be monitored more effectively.
 
 This makes the project feel closer to a real production environment, where technical delivery and cloud operations go hand in hand.
-
-# Why This Project Is Important
-
-This project is important because it combines application development with real DevOps practices. It helps demonstrate how a web app can move from local development to cloud deployment while using version control, automation, containers, and monitoring in a practical and professional way.
 
 # Deployment Link
 
