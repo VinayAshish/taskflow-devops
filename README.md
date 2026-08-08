@@ -1,32 +1,26 @@
 # Multi Container App Deployment on AWS EC2 using Docker & Jenkins
 
-## Task Flow
+## TaskFlow
 
-A simple task management dashboard for the users to create, view, update, and delete tasks through a browser interface. 
-The frontend handles user interaction, the backend processes API requests, and the database stores task data persistently.
+So basically TaskFlow is a task manager web app that I built to learn how multi-container deployments work with Docker, Jenkins and AWS. You can create tasks, edit them, delete them, mark them done — the usual stuff. But the main point of this project was getting the whole CI/CD pipeline working end to end.
 
-TaskFlow is a web-based task manager built as a multi-container application. It demonstrates modern DevOps practices by combining:
+The app has three parts — a frontend that runs on Nginx, a Node.js backend with Express for the API, and a MySQL database. Everything runs inside Docker containers and gets deployed to an EC2 instance through Jenkins whenever I push code to GitHub.
 
-- a frontend served by Nginx
-- a backend API powered by Node.js and Express
-- a MySQL database
-- Jenkins-based CI/CD automation
-- deployment to an AWS EC2 instance
+## How It Works
 
-The goal is to show how code changes can flow from GitHub to a live server with full automation, container management, and cloud monitoring.
+The flow is pretty straightforward:
 
+1. I write code and push it to GitHub
+2. Jenkins picks up the push and kicks off the pipeline
+3. It installs the dependencies, runs the tests
+4. Then it builds Docker images for the frontend and backend
+5. Pushes those images to Docker Hub
+6. Finally it pulls the latest images on the EC2 server and starts everything up with docker compose
 
-## How the Whole Project Works
+So basically once the pipeline is set up, I just push code and everything else happens on its own.
 
-1. A developer writes or updates code locally.
-2. Changes are pushed to the GitHub repository.
-3. Jenkins detects the push and starts the pipeline.
-4. Jenkins installs dependencies, runs tests, builds Docker images, and pushes them to Docker Hub.
-5. The latest images are deployed to the AWS EC2 instance.
-6. The EC2 instance runs the frontend, backend, and database containers together.
-7. End users interact with the application through the browser.
+## Architecture
 
-## Architecture Diagram
 ```mermaid
 flowchart TD
     Dev[Developer] -->|Code Push| GitHub[GitHub Repository]
@@ -50,48 +44,42 @@ flowchart TD
     SNS --> Admin[Ops Team]
 ```
 
-## Project Breakdown
+## What Each Part Does
 
 ### Frontend
 
-The frontend is served by Nginx and delivers the TaskFlow user interface. It collects user actions and forwards them to the backend API.
+The frontend is just static HTML, CSS and JavaScript served through Nginx. When you do something on the page like add a task or change its status, it sends requests to the backend API. Nginx also handles proxying the `/api` calls to the backend container.
 
 ### Backend
 
-The backend is built with Node.js and Express. It provides API endpoints to:
-
-- fetch tasks
-- create new tasks
-- update existing tasks
-- delete tasks
-- report service health
+This is a Node.js + Express server that handles all the API stuff. It connects to MySQL and has endpoints for getting tasks, creating new ones, updating them, deleting them, and a health check endpoint so we can tell if the backend is running okay.
 
 ### Database
 
-MySQL stores all task data. The database is managed as a separate container and keeps data persistent between container restarts.
+MySQL stores all the task data. It runs as its own container and the data persists through a Docker volume so you don't lose everything when a container restarts.
 
-### Containerization
+### Docker Setup
 
-Docker packages the frontend, backend, and database into separate containers. Docker Compose manages the multi-container stack, ensuring all services start together and can communicate over an internal network.
+Each part of the app (frontend, backend, database) has its own container. Docker Compose ties them all together so they can talk to each other over an internal network. One `docker compose up` and everything starts.
 
-### CI/CD Pipeline
+### Jenkins Pipeline
 
-Jenkins automates the deployment pipeline. It monitors GitHub, runs tests, builds Docker images, pushes them to Docker Hub, and deploys the latest containers to AWS EC2.
+Jenkins watches the GitHub repo. When it sees a new push, it runs through the stages — checkout the code, install dependencies, run tests, build the Docker images, push them to Docker Hub, and then deploy on EC2. The whole thing is defined in the Jenkinsfile in the repo.
 
-## Jenkins Pipeline Flow
+## Pipeline Stages
 
-1. Checkout the latest code from GitHub.
-2. Install backend dependencies.
-3. Run automated tests.
-4. Build Docker images for frontend and backend.
-5. Push images to Docker Hub.
-6. Deploy the latest containers on the EC2 instance.
+1. Checkout code from GitHub
+2. Install backend dependencies
+3. Run tests
+4. Build Docker images for frontend and backend
+5. Push images to Docker Hub
+6. Deploy containers on EC2
 
-This pipeline makes deployments repeatable, consistent, and faster.
+Once this is set up it just works — push code and the new version is live in a couple minutes.
 
-## Recent Deployment Status
+## Deployment Status
 
-The live EC2 deployment was inspected from the server using `docker compose`.
+Here's what the containers look like running on the EC2 instance:
 
 ```bash
 ubuntu@ip-172-31-35-8:~$ docker ps
@@ -107,6 +95,6 @@ taskflow-frontend   vinayashish/taskflow-frontend:5   "/docker-entrypoint.…"  
 taskflow-mysql      mysql:8.0                         "docker-entrypoint.s…"   mysql      2 days ago           Up About an hour (healthy)      3306/tcp, 33060/tcp
 ```
 
-## AWS and Monitoring Setup
+## AWS and Monitoring
 
-The application is hosted on an AWS EC2 instance to provide an internet-facing deployment target. AWS budgets and SNS alerts help with cloud cost control and operational visibility.
+The whole thing is hosted on an AWS EC2 instance. I also set up AWS budget alerts and SNS notifications to keep an eye on costs and know if something goes wrong.

@@ -6,7 +6,6 @@ let currentFilter = 'All';
 
 const el = (id) => document.getElementById(id);
 
-// API 
 async function checkHealth() {
   const dot = el('apiDot');
   const text = el('apiStatusText');
@@ -21,7 +20,6 @@ async function checkHealth() {
   }
 }
 
-// tasks 
 async function loadTasks() {
   try {
     const res = await fetch(`${API}/tasks`);
@@ -113,7 +111,6 @@ function escapeHtml(str) {
   return d.innerHTML;
 }
 
-// Creating events
 el('taskForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const body = {
@@ -143,7 +140,6 @@ el('taskForm').addEventListener('submit', async (e) => {
   }
 });
 
-// Updates
 async function updateTask(id, body) {
   try {
     const res = await fetch(`${API}/tasks/${id}`, {
@@ -158,7 +154,6 @@ async function updateTask(id, body) {
   }
 }
 
-// Termination tasks
 async function deleteTask(id) {
   if (!confirm('Delete this task?')) return;
   try {
@@ -170,7 +165,6 @@ async function deleteTask(id) {
   }
 }
 
-// Edit tasks
 function openEditModal(task) {
   el('eId').value = task.id;
   el('eTitle').value = task.title;
@@ -198,7 +192,6 @@ el('editForm').addEventListener('submit', async (e) => {
   el('editModal').hidden = true;
 });
 
-// Filter
 document.querySelectorAll('.filter-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));

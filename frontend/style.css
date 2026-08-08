@@ -144,7 +144,6 @@ textarea{ resize:vertical; font-family:var(--font-body); }
   padding:11px 16px; border-radius:9px; cursor:pointer;
 }
 
-/* ===== Task list ===== */
 .list-header{ display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:14px;}
 .list-header .panel-title{ margin:0; }
 .filters{ display:flex; gap:6px; }

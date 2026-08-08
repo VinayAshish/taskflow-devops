@@ -19,8 +19,6 @@ services:
       timeout: 5s
       retries: 8
       start_period: 20s
-    # NOTE: MySQL port is intentionally NOT published to the host.
-    # Only containers on taskflow-net (backend) can reach it.
 
   backend:
     image: ${DOCKERHUB_USERNAME:-local}/taskflow-backend:${IMAGE_TAG:-latest}

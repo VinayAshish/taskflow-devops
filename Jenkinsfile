@@ -1,19 +1,11 @@
-// TaskFlow CI/CD Pipeline
-//
-// Assumes Jenkins is installed on the SAME EC2 instance that hosts the
-// application (the simplest, beginner-friendly setup — see README.md).
-// The "Deploy" stage therefore runs docker compose directly on that box
-// instead of over SSH. If you later split Jenkins onto its own server,
-// see the commented SSH alternative at the bottom of the Deploy stage.
-
 pipeline {
     agent any
 
     environment {
-        DOCKERHUB_CREDENTIALS = credentials('dockerhub-creds') // Jenkins credential ID
+        DOCKERHUB_CREDENTIALS = credentials('dockerhub-creds')
         DOCKERHUB_USERNAME    = "${DOCKERHUB_CREDENTIALS_USR}"
         IMAGE_TAG             = "${BUILD_NUMBER}"
-        PROJECT_DIR           = "/home/jenkins-deploy/taskflow-devops" // deployment copy on the EC2 host
+        PROJECT_DIR           = "/home/jenkins-deploy/taskflow-devops"
     }
 
     options {
@@ -80,34 +72,14 @@ pipeline {
 
                   cd ${PROJECT_DIR}
 
-                  # .env must already exist on the server (created manually once,
-                  # see README "Deployment steps" — it holds DB passwords and is
-                  # never committed to GitHub).
                   export DOCKERHUB_USERNAME=${DOCKERHUB_USERNAME}
                   export IMAGE_TAG=${IMAGE_TAG}
 
                   docker compose pull backend frontend
                   docker compose up -d --remove-orphans
 
-                  # Clean up dangling images to save disk space on the instance
                   docker image prune -f
                 """
-
-                // ---- Alternative: deploying to a SEPARATE EC2 instance over SSH ----
-                // Install the "SSH Agent" Jenkins plugin, add your EC2 .pem key as an
-                // SSH credential (id: 'ec2-ssh-key'), then replace the sh step above with:
-                //
-                // sshagent(credentials: ['ec2-ssh-key']) {
-                //   sh """
-                //     ssh -o StrictHostKeyChecking=no ubuntu@<EC2_PUBLIC_IP> '
-                //       cd ${PROJECT_DIR} &&
-                //       export DOCKERHUB_USERNAME=${DOCKERHUB_USERNAME} &&
-                //       export IMAGE_TAG=${IMAGE_TAG} &&
-                //       docker compose pull backend frontend &&
-                //       docker compose up -d --remove-orphans
-                //     '
-                //   """
-                // }
             }
         }
     }
