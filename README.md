@@ -77,6 +77,11 @@ Jenkins watches the GitHub repo. When it sees a new push, it runs through the st
 
 Once this is set up it just works — push code and the new version is live in a couple minutes.
 
+## Deployed Link 
+https://taskflow-devops-iu8m.vercel.app/
+
+reach me if you need the backend EC2 instances full access or backend server full access  : 9391
+
 ## Deployment Status
 
 Here's what the containers look like running on the EC2 instance:
