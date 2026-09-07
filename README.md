@@ -1,5 +1,8 @@
 # Multi Container App Deployment on AWS EC2 using Docker & Jenkins
 
+## Deployed Link 
+https://taskflow-devops-iu8m.vercel.app/
+
 ## TaskFlow
 
 So basically TaskFlow is a task manager web app that I built to learn how multi-container deployments work with Docker, Jenkins and AWS. You can create tasks, edit them, delete them, mark them done — the usual stuff. But the main point of this project was getting the whole CI/CD pipeline working end to end.
@@ -76,9 +79,6 @@ Jenkins watches the GitHub repo. When it sees a new push, it runs through the st
 6. Deploy containers on EC2
 
 Once this is set up it just works — push code and the new version is live in a couple minutes.
-
-## Deployed Link 
-https://taskflow-devops-iu8m.vercel.app/
 
 reach me if you need the backend EC2 instances full access or backend server full access  : 9391
 
